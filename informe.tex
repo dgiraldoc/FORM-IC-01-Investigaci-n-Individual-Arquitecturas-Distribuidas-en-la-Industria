@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\addbibresource{referencias.bib}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large FORM-IC-01\par}
+\vspace{0.5cm}
+{\large Investigaci\'on individual sobre arquitecturas distribuidas en la industria\par}
+\vspace{1.5cm}
+{\LARGE\bfseries Microservicios en Paddle Billing\par}
+\vspace{0.4cm}
+{\large Migraci\'on de suscripciones desde Paddle Classic\par}
+\vfill
+{\large Diego Jose Giraldo Cagua\par}
+\vspace{0.4cm}
+Noviembre de 2026
+\end{titlepage}
+
+\section*{An\'alisis del caso}
+
+\paragraph{Descripci\'on y escala.}
+Paddle Billing es una plataforma de facturaci\'on que gestiona clientes,
+cat\'alogos y suscripciones en servicios separados. El caso que analizo es
+el traslado de suscripciones desde Paddle Classic. En diciembre de 2025,
+Paddle inform\'o que hab\'ia migrado m\'as de 1,3 millones de suscripciones
+en dos a\~nos \cite{paddle2025migracion}.
+
+\paragraph{Arquitectura anterior y motivo del cambio.}
+Paddle Classic era un monolito que se hab\'ia convertido en un cuello de
+botella para los equipos. Al lanzar Paddle Billing en 2023, la empresa
+organiz\'o la plataforma en microservicios y redise\~n\'o sus entidades
+seg\'un las necesidades del negocio
+\cite{paddle2026microservicios,paddle2025migracion}. Correia y Rito Silva
+explican una dificultad de este cambio. Una operaci\'on que antes pod\'ia
+resolverse en una sola transacci\'on puede requerir ahora la
+participaci\'on de varios servicios \cite{correia2022migracion}.
+
+\paragraph{Beneficios obtenidos.}
+Algunas migraciones asistidas tomaban entre dos y tres semanas y
+exig\'ian llamadas diarias con ingenier\'ia. Con el autoservicio, los
+clientes pudieron migrar miles de suscripciones sin intervenci\'on
+directa del equipo de Paddle \cite{paddle2025migracion}.
+
+\paragraph{Desaf\'ios y soluciones.}
+Classic y Billing usaban modelos de datos distintos. Paddle valid\'o el
+formato, los campos y las reglas de negocio antes de importar. Tambi\'en
+asign\'o un identificador estable a cada entidad para que un reintento no
+creara un duplicado \cite{paddle2025migracion}. El problema forma parte
+del reto de coordinar operaciones entre servicios con almacenes de datos
+separados \cite{nikolic2024transacciones}.
+
+\paragraph{Aplicaci\'on al PFC.}
+En el sistema de revisi\'on vehicular tomar\'ia la idempotencia para el
+registro de inspecciones. Si el operador env\'ia los datos, se corta la
+conexi\'on y vuelve a intentar, el servidor podr\'ia usar la misma clave
+para devolver la inspecci\'on ya guardada. Dejar\'ia fuera un servicio
+independiente de importaci\'on masiva. El problema ocurre al guardar
+una inspecci\'on individual y se puede atender en la operaci\'on existente.
+
+\clearpage
+\printbibliography[title={Referencias}]
+
+\clearpage
+\section*{Anexo de evidencias de autor\'ia}
+
+\subsection*{Captura de la fuente principal}
+
+\begin{center}
+  \includegraphics[
+    width=\linewidth,
+    height=0.47\textheight,
+    keepaspectratio
+  ]{paddle-fuente-anotada.png}
+
+  \smallskip
+  {\small Fuente: Paddle Engineering \cite{paddle2025migracion}.}
+\end{center}
+Fuente de la captura: Paddle Engineering \cite{paddle2025migracion}.
+
+\subsection*{Ejemplo de primera mano}
+Cuando uso Netflix en el celular, elijo una serie y pulso Reproducir. Al consultar el blog técnico de Netflix, entendí que esa acción requiere la intervención de varios servicios. Uno de ellos, PlayAPI, atiende las solicitudes de licencia que permiten iniciar el video.
+
+\subsection*{Declaraci\'on de uso de inteligencia artificial}
+Us\'e ChatGPT para buscar el caso y las referencias acad\'emicas,
+preparar un borrador del an\'alisis y organizar el documento en LaTeX.
+
+\end{document}
